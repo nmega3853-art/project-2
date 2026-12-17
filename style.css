@@ -203,3 +203,92 @@ footer {
         flex-direction: column;
     }
 }
+
+/* NAVIGATION ANIMATION */
+nav a {
+    position: relative;
+    transition: 0.3s;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background: #a855f7;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* HERO ANIMATION */
+.hero > div:first-child {
+    animation: slideIn 1s ease forwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* SCROLL REVEAL */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* CARD ANIMATION */
+.card {
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 0 30px #9333ea66;
+}
+
+/* BUTTON GLOW */
+.btn:hover, button:hover {
+    box-shadow: 0 0 25px #9333eaaa;
+    transform: scale(1.05);
+}
+
+/* NEON CIRCLE */
+.circle {
+    animation: float 3s ease-in-out infinite alternate,
+               glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 20px #9333ea;
+    }
+    to {
+        box-shadow: 0 0 65px #06b6d4;
+    }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
