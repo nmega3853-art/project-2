@@ -51,3 +51,45 @@ setInterval(() => {
 }, 2500);
 
 animatedText.style.transition = "opacity 0.3s ease";
+
+// MOUSE FOLLOW ANIMATION
+
+const cursor = document.createElement("div");
+cursor.className = "cursor-glow";
+document.body.appendChild(cursor);
+
+let lastParticle = 0;
+
+document.addEventListener("pointermove", (e) => {
+
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+
+    document.body.style.setProperty(
+        "--mouse-x", e.clientX + "px"
+    );
+
+    document.body.style.setProperty(
+        "--mouse-y", e.clientY + "px"
+    );
+
+    // CREATE PARTICLES
+
+    if (e.pointerType === "touch") return;
+
+    if (Date.now() - lastParticle > 45) {
+
+        const particle = document.createElement("div");
+
+        particle.className = "mouse-particle";
+
+        particle.style.left = e.clientX + "px";
+        particle.style.top = e.clientY + "px";
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 700);
+
+        lastParticle = Date.now();
+    }
+});
