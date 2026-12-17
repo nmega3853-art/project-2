@@ -30,3 +30,24 @@ form.addEventListener("submit", function(e) {
 
     form.reset();
 });
+
+// AUTO TEXT ANIMATION
+
+const words = ["Digital", "Creative", "Future"];
+let wordIndex = 0;
+
+const animatedText = document.querySelector(".hero h1 span");
+
+setInterval(() => {
+    wordIndex = (wordIndex + 1) % words.length;
+
+    animatedText.style.opacity = "0";
+
+    setTimeout(() => {
+        animatedText.textContent = words[wordIndex];
+        animatedText.style.opacity = "1";
+    }, 300);
+
+}, 2500);
+
+animatedText.style.transition = "opacity 0.3s ease";
